@@ -1,0 +1,7 @@
+{
+  "name": "online-fireworks-v2",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve . --listen 3000"
+  }
+}

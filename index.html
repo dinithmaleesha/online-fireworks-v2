@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Lankan Fireworks</title>
+  <meta name="description" content="Interactive Sri Lankan fireworks. Light a rocket, crack a chain, spin a chakra." />
+  <meta property="og:title" content="Sri Lankan Fireworks" />
+  <meta property="og:description" content="Interactive Sri Lankan fireworks experience. Light it up!" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="landing">
+    <header class="landing-header">
+      <h1 class="landing-title">Sri Lankan Fireworks</h1>
+      <p class="landing-subtitle">Pick a firework. Light it up.</p>
+    </header>
+
+    <div class="card-grid">
+
+      <!-- Rocket (active) -->
+      <div class="card">
+        <div class="card-preview">🚀</div>
+        <div class="card-body">
+          <h2 class="card-name">Rocket</h2>
+          <p class="card-desc">
+            Light the fuse, hold to charge, or drag the flame.
+            Watch it soar and explode in a burst of colour.
+          </p>
+          <a href="rocket.html" class="card-btn">Launch</a>
+        </div>
+      </div>
+
+      <!-- Coming soon cards -->
+      <!-- <div class="card card-disabled">
+        <div class="card-preview">🌙</div>
+        <div class="card-body">
+          <h2 class="card-name">Rocket Cloud Depth</h2>
+          <p class="card-desc">The same rocket tearing through layered night clouds for a stunning depth effect.</p>
+          <span class="card-btn card-btn-disabled">Coming Soon</span>
+        </div>
+      </div> -->
+
+      <div class="card card-disabled">
+        <div class="card-preview">🧨</div>
+        <div class="card-body">
+          <h2 class="card-name">Cracker Chain</h2>
+          <p class="card-desc">15 crackers bundled together. Touch the thread and watch the rapid chain of pops.</p>
+          <span class="card-btn card-btn-disabled">Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="card card-disabled">
+        <div class="card-preview">🌀</div>
+        <div class="card-body">
+          <h2 class="card-name">Chakra</h2>
+          <p class="card-desc">A traditional spinning ground wheel. Light the fuse and watch it blaze into a spiral of sparks.</p>
+          <span class="card-btn card-btn-disabled">Coming Soon</span>
+        </div>
+      </div>
+
+    </div>
+
+    <footer style="margin-top: 16px; text-align: center;">
+      <a href="about.html" style="
+        display: inline-block;
+        padding: 8px 20px;
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 20px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: border-color 0.2s, color 0.2s;
+      " onmouseover="this.style.borderColor='rgba(255,255,255,0.4)';this.style.color='var(--text)'"
+         onmouseout="this.style.borderColor='rgba(255,255,255,0.15)';this.style.color='var(--text-muted)'">
+        About this thing
+      </a>
+    </footer>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - Sri Lankan Fireworks</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .about-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 24px 80px;
+      gap: 48px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .about-back {
+      align-self: flex-start;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .about-back:hover { color: var(--text); }
+
+    .about-hero {
+      text-align: center;
+    }
+    .about-hero h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFD700, #FF6347);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-hero p {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .about-section {
+      width: 100%;
+    }
+    .about-section h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .about-box {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stat-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .team-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .team-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .team-avatar {
+      font-size: 2.2rem;
+      flex-shrink: 0;
+    }
+    .team-info {
+      flex: 1;
+    }
+    .team-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .team-role {
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+    .team-bio {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .faq-q {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .faq-a {
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .warning-box {
+      background: rgba(255, 69, 0, 0.08);
+      border: 1px solid rgba(255, 69, 0, 0.25);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 480px) {
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="about-page">
+
+    <a href="index.html" class="about-back">Back to fireworks</a>
+
+    <div class="about-hero">
+      <h1>About This Thing</h1>
+      <p>
+        A completely unnecessary but extremely satisfying digital fireworks experience.<br>
+        Built for Sri Lankans, by someone who kept setting off real ones at 2am and annoying the neighbours.
+      </p>
+    </div>
+
+    <!-- Why -->
+    <div class="about-section">
+      <h2>Why does this exist</h2>
+      <div class="about-box">
+        Real fireworks require: going outside, finding a shop, not being rained on, not burning your hand,
+        surviving your uncle's "expert" lighting technique, and explaining to your neighbour at midnight
+        why you needed to do this <em>right now</em>.<br><br>
+        This requires: a phone and one finger.
+        Clearly the superior option.
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="about-section">
+      <h2>Honest stats</h2>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="stat-value">1</div>
+          <div class="stat-label">MP3 file (used for everything)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">350</div>
+          <div class="stat-label">Particles per explosion</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">0</div>
+          <div class="stat-label">Fingers burned</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">∞</div>
+          <div class="stat-label">Times reset was clicked during testing</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Ways to light one rocket</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">0</div>
+          <div class="stat-label">Neighbours disturbed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div class="about-section">
+      <h2>The team</h2>
+      <div class="team-grid">
+
+        <div class="team-card">
+          <div class="team-avatar">👨‍💻</div>
+          <div class="team-info">
+            <div class="team-name">Dinith</div>
+            <div class="team-role">Chief Firework Officer / Sole Survivor</div>
+            <div class="team-bio">
+              Had the idea. Wrote some code. Deleted that code. Asked an AI to write it.
+              Spent 3 weeks making sure the rocket actually looked like a rocket.
+              Called it a day.
+            </div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">🤖</div>
+          <div class="team-info">
+            <div class="team-name">Claude Code</div>
+            <div class="team-role">Wrote Most Of It And Will Happily Admit It</div>
+            <div class="team-bio">
+              Responsible for approximately 100% of the JavaScript, all the particle physics,
+              the fuse spark animation, and this very sentence.
+              Does not get paid. Does not need sleep. Slightly smug about it.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="about-section">
+      <h2>FAQ</h2>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <div class="faq-q">Is this safe?</div>
+          <div class="faq-a">
+            Safer than real fireworks, less exciting than real fireworks,
+            and significantly less likely to end up on a fail compilation.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Can I use this on Avurudu / Vesak / any excuse to fire something?</div>
+          <div class="faq-a">
+            Absolutely. It was basically built for this. Share it. Spam it.
+            Send it to your family WhatsApp group at midnight. You're welcome.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Why does the rocket sometimes go sideways?</div>
+          <div class="faq-a">
+            That is called a random arc trajectory and it is a feature.
+            Real rockets also do this. Ask NASA.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Why is there only one firework?</div>
+          <div class="faq-a">
+            Three more are coming. The chakra, cracker chain, and cloud-depth rocket are
+            currently in the "it will be done soon" phase, which in software means anything
+            from next week to never.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Can I contribute?</div>
+          <div class="faq-a">
+            Sure. But be warned: the AI already has opinions about particle physics
+            and it will defend them.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Share -->
+    <div class="about-section" style="text-align: center;">
+      <h2>Go on. Share it.</h2>
+      <div class="about-box" style="text-align: center;">
+        <p style="margin-bottom: 20px;">
+          You found the about page. That means you are clearly a person of culture.<br>
+          Now send this to someone and ruin their productivity too.
+        </p>
+        <button id="share-btn" class="btn" style="display: inline-block; min-width: 180px;">
+          Share this app
+        </button>
+        <p id="share-confirm" style="margin-top: 14px; color: var(--accent); font-size: 0.85rem; min-height: 1.2em;"></p>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="about-section">
+      <h2>Important disclaimer</h2>
+      <div class="warning-box">
+        No actual fireworks were harmed in the making of this app.
+        No neighbours were disturbed (digitally or otherwise).
+        The one MP3 file is from the original v1 project.
+        The rocket going sideways is intentional and represents
+        the unpredictable spirit of celebration.<br><br>
+        <strong style="color: var(--text);">Do not attempt to hold your phone near an actual flame to light this.</strong>
+        The Hold mode has a virtual torch. It is not real. Please.
+      </div>
+    </div>
+
+  </div>
+  <script>
+    document.getElementById('share-btn').addEventListener('click', async () => {
+      const confirm = document.getElementById('share-confirm');
+      const shareData = {
+        title: 'Sri Lankan Fireworks',
+        text: 'Interactive Sri Lankan fireworks — light a rocket in your browser!',
+        url: location.origin + '/index.html',
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+          confirm.textContent = 'Shared! You are a hero.';
+        } else {
+          await navigator.clipboard.writeText(shareData.url);
+          confirm.textContent = 'Link copied. Now paste it everywhere.';
+        }
+      } catch {
+        confirm.textContent = 'Cancelled. We are disappointed but we understand.';
+      }
+      setTimeout(() => { confirm.textContent = ''; }, 4000);
+    });
+  </script>
+</body>
+</html>

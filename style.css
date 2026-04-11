@@ -1,0 +1,372 @@
+/* style.css — shared styles */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --accent: #FFD700;
+  --text: #e8eaf0;
+  --text-muted: #8892a4;
+  --radius: 16px;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Landing page ── */
+
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px;
+  gap: 40px;
+}
+
+.landing-header {
+  text-align: center;
+}
+
+.landing-title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #FFD700, #FF6347);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-subtitle {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 960px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 215, 0, 0.3);
+}
+
+.card-preview {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  background: linear-gradient(160deg, #0d1526 0%, #1a2540 100%);
+}
+
+.card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.card-desc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.card-btn {
+  margin-top: 16px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #0a0e1a;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  text-decoration: none;
+  text-align: center;
+  display: block;
+}
+
+.card-btn:hover {
+  opacity: 0.85;
+}
+
+/* Disabled cards */
+.card-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.card-btn-disabled {
+  margin-top: 16px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  display: block;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ── Firework page layout ── */
+
+.firework-page {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.firework-page__topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.back-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.15s;
+}
+
+.back-link:hover { color: var(--text); }
+
+.firework-page__title {
+  font-size: 1rem;
+  font-weight: 700;
+  flex: 1;
+}
+
+/* ── Canvas wrapper ── */
+
+.canvas-wrapper {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.canvas-wrapper canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Controls overlay ── */
+
+.controls {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 20;
+}
+
+.btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #0a0e1a;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  user-select: none;
+}
+
+.btn:hover  { opacity: 0.9; }
+.btn:active { transform: scale(0.97); }
+
+.btn--secondary,
+.btn-secondary {
+  background: rgba(255,255,255,0.1);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ── Interaction mode tabs ── */
+
+.mode-tabs {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  background: rgba(0,0,0,0.5);
+  padding: 5px;
+  border-radius: 10px;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+
+.mode-tab {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.mode-tab.active {
+  background: var(--accent);
+  color: #0a0e1a;
+  font-weight: 700;
+}
+
+/* ── Share button ── */
+
+.share-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 8px 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+  transition: background 0.15s;
+}
+
+.share-btn:hover { background: rgba(255,255,255,0.14); }
+
+/* ── Firework page (clean naming, no BEM __) ── */
+
+/* ── Firework page layout — no overlapping UI ── */
+
+.fw-page {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* Topbar holds: back link, title, mode tabs, share */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+
+.page-title {
+  font-size: 1rem;
+  font-weight: 700;
+  flex: 1;
+  white-space: nowrap;
+}
+
+/* Mode tabs sit inline in topbar — not absolute */
+.topbar .mode-tabs {
+  position: static;
+  transform: none;
+  background: rgba(0,0,0,0.35);
+  margin: 0;
+}
+
+/* Share button inline in topbar */
+.topbar .share-btn {
+  position: static;
+  backdrop-filter: none;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* Canvas wrapper — pure canvas, nothing overlaid */
+/* Bottom bar holds hint + action buttons */
+.bottom-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+
+.mode-hint {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: center;
+  min-height: 1.2em; /* reserve space so layout doesn't jump */
+}
+
+/* Controls row inside bottom-bar — static, not absolute */
+.bottom-bar .controls {
+  position: static;
+  transform: none;
+  bottom: auto;
+  left: auto;
+  display: flex;
+  gap: 12px;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 480px) {
+  .topbar { padding: 8px 10px; gap: 6px; }
+  .page-title { font-size: 0.9rem; }
+  .mode-tab { padding: 5px 10px; font-size: 0.75rem; }
+  .btn { padding: 10px 20px; font-size: 0.9rem; }
+  .topbar .share-btn { padding: 5px 10px; }
+}
