@@ -1,5 +1,53 @@
 /* style.css — shared styles */
 
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/Inter-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('assets/Inter-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('assets/Inter-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/Inter-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Noto Serif Sinhala';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/NotoSerifSinhala-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Noto Serif Sinhala';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/NotoSerifSinhala-Bold.ttf') format('truetype');
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -19,7 +67,7 @@ html, body {
   height: 100%;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', sans-serif;
   overflow-x: hidden;
 }
 
@@ -39,9 +87,10 @@ html, body {
 }
 
 .landing-title {
+  font-family: 'Noto Serif Sinhala', sans-serif;
   font-size: clamp(2rem, 6vw, 3.5rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: 0;
   background: linear-gradient(135deg, #FFD700, #FF6347);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -284,7 +333,12 @@ html, body {
 }
 
 .share-btn:hover { background: rgba(255,255,255,0.14); }
-
+.share-confirm {
+  margin: 8px 20px 0;
+  color: var(--accent);
+  font-size: 0.85rem;
+  min-height: 1.2em;
+}
 /* ── Firework page (clean naming, no BEM __) ── */
 
 /* ── Firework page layout — no overlapping UI ── */

@@ -5,7 +5,7 @@ import { playWhoosh } from '../audio/sounds.js';
 
 const TRAIL_LEN    = 10;
 const FLIGHT_TIME  = 2.8;  // seconds — all paths boom at this time (matches MP3)
-const BURST_COLORS = ['white', 'orange', 'yellow', 'red', '#FFD700', '#FF4500', '#00CED1', '#FF69B4'];
+const BURST_COLORS = ['#fff7e6', '#fff0b3', '#FFD700', '#FFA500', '#FF6B00', '#FF3D00', '#FF1A00', '#CC1400', '#ff9933', '#ffcc44'];
 
 class BurstParticle {
   constructor(x, y, color) {
@@ -17,14 +17,14 @@ class BurstParticle {
     this.friction = 0.95;
     this.alpha    = 1;
     this.decay    = 0.02 + Math.random() * 0.03;
-    this.size     = 0.8;
+    this.size     = 1.6;
     this.color    = color;
   }
   get isDead() { return this.alpha <= 0; }
   update() {
     this.speed *= this.friction;
-    this.x += Math.cos(this.angle) * this.speed * 1.5;
-    this.y += Math.sin(this.angle) * this.speed * 1.5 + this.gravity;
+    this.x += Math.cos(this.angle) * this.speed * 0.9;
+    this.y += Math.sin(this.angle) * this.speed * 0.9 + this.gravity;
     this.alpha -= this.decay;
   }
   draw(ctx) {

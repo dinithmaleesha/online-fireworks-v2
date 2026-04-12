@@ -177,14 +177,26 @@ document.querySelectorAll('.mode-tab').forEach(btn =>
 );
 
 document.getElementById('share-btn').addEventListener('click', async () => {
+  const confirm = document.getElementById('share-confirm');
+  const shareData = {
+    title: 'ඔන්ලයින් අහස්කූරු',
+    text: 'පොඩි කාලේ අහස්කූරු පත්තු කළා මතකද? 🎇\n\nඒ සතුටම දැන් ඩිජිටල් විදිහට! අහස්කූරක් පත්තු කරලා යාළුවන්ටත් යවන්න ❤️👇',
+    url: location.origin + '/index.html',
+  };
+
   try {
     if (navigator.share) {
-      await navigator.share({ title: 'Sri Lankan Rocket', url: location.href });
+      await navigator.share(shareData);
+      confirm.textContent = 'Shared! You are a hero.';
     } else {
-      await navigator.clipboard.writeText(location.href);
-      alert('Link copied!');
+      await navigator.clipboard.writeText(shareData.url);
+      confirm.textContent = 'Link copied. Now paste it everywhere.';
     }
-  } catch { /* cancelled */ }
+  } catch {
+    confirm.textContent = 'Cancelled. We are disappointed but we understand.';
+  }
+
+  setTimeout(() => { confirm.textContent = ''; }, 4000);
 });
 
 // Init
