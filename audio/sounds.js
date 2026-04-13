@@ -1,7 +1,7 @@
 // audio/sounds.js
 
 // MP3 for launch + explosion (same approach as v1)
-const _snd = new Audio('assets/firework-sound.mp3');
+const _snd = new Audio('/assets/firework-sound.mp3');
 _snd.volume = 0.8;
 
 function playMp3() {

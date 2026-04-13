@@ -10,9 +10,15 @@
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="style.css" />
   <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    // Only load Vercel insights in production
+    if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      const script = document.createElement('script');
+      script.defer = true;
+      script.src = '/_vercel/insights/script.js';
+      document.head.appendChild(script);
+    }
   </script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <main class="landing">

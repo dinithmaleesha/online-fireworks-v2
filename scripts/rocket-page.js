@@ -1,7 +1,10 @@
 // scripts/rocket-page.js
 
-import { inject } from '@vercel/analytics';
-inject();
+// Only load analytics in production
+const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+if (!isDev) {
+  import('@vercel/analytics').then(({ inject }) => inject());
+}
 
 import { createLoop }   from '../engine/loop.js';
 import { Rocket }       from '../engine/rocket.js';
