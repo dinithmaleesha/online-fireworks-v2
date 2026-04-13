@@ -1,5 +1,8 @@
 // scripts/rocket-page.js
 
+import { inject } from '@vercel/analytics';
+inject();
+
 import { createLoop }   from '../engine/loop.js';
 import { Rocket }       from '../engine/rocket.js';
 import { FuseBurn }     from '../interactions/fuse.js';
