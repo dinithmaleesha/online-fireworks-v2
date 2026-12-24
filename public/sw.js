@@ -1,17 +1,6 @@
-// public/sw.js — lightweight offline cache for static assets
-const CACHE_NAME = 'fireworks-v2-cache-2';
+// public/sw.js — static asset cache (never intercepts HTML navigations)
+const CACHE_NAME = 'fireworks-v2-cache-3';
 const PRECACHE = [
-  '/',
-  '/index.html',
-  '/rocket.html',
-  '/rocket-v2.html',
-  '/crackers.html',
-  '/chakra.html',
-  '/sparkler.html',
-  '/fountain.html',
-  '/big-cracker.html',
-  '/show.html',
-  '/about.html',
   '/assets/firework-sound.mp3',
   '/assets/icon.svg',
   '/manifest.webmanifest',
@@ -35,22 +24,23 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Never intercept page navigations so redirects/clean URLs always work natively
+  if (event.request.mode === 'navigate') return;
+
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/_vercel')) return;
+  if (!url.pathname.startsWith('/assets/')) return;
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      const network = fetch(event.request)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
+      if (cached) return cached;
+      return fetch(event.request).then((res) => {
+        if (res && res.status === 200 && !res.redirected) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+        }
+        return res;
+      });
     })
   );
 });
