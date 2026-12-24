@@ -19,7 +19,24 @@ export class BigCracker {
     this.viewport = viewport || { width: canvas.width, height: canvas.height };
     this.particles = new ParticlePool(900);
     this.onExplode = null;
+    this._flashEl = this._ensureFlashOverlay();
     this.reset();
+  }
+
+  _ensureFlashOverlay() {
+    let el = document.getElementById('nuke-flash-overlay');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'nuke-flash-overlay';
+      el.className = 'nuke-flash-overlay';
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+
+  _syncFlashOverlay() {
+    if (!this._flashEl) return;
+    this._flashEl.style.opacity = this.whiteoutAlpha > 0 ? String(Math.min(1, this.whiteoutAlpha)) : '0';
   }
 
   setViewport(width, height) {
@@ -80,6 +97,7 @@ export class BigCracker {
     this.swayTime = Math.random() * Math.PI * 2;
     this.shockwaves = [];
     this.mushroomPuffs = [];
+    this._syncFlashOverlay();
     this._layout();
   }
 
@@ -90,6 +108,7 @@ export class BigCracker {
     this.blastElapsed = 0;
     this.flashAlpha = 1.0;
     this.whiteoutAlpha = 1.0;
+    this._syncFlashOverlay();
 
     this.shockwaves = [
       { r: 10, speed: 22, alpha: 1.0, width: 5, color: '#ffffff' },
@@ -207,9 +226,11 @@ export class BigCracker {
       this.blastElapsed += dt;
     }
 
+    // Super bright initial whiteout holds briefly, then decays across the entire web app
     if (this.whiteoutAlpha > 0) {
-      const rate = this.blastElapsed < 0.18 ? 0.6 : 2.6;
+      const rate = this.blastElapsed < 0.2 ? 0.45 : 2.3;
       this.whiteoutAlpha = Math.max(0, this.whiteoutAlpha - rate * dt);
+      this._syncFlashOverlay();
     }
 
     if (this.flashAlpha > 0) {
@@ -351,13 +372,6 @@ export class BigCracker {
       ctx.beginPath();
       ctx.arc(this.cx, this.cy, bloomR, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
-    }
-
-    if (this.whiteoutAlpha > 0) {
-      ctx.save();
-      ctx.fillStyle = `rgba(255, 252, 235, ${Math.min(0.95, this.whiteoutAlpha * 0.92)})`;
-      ctx.fillRect(0, 0, w, h);
       ctx.restore();
     }
   }

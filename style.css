@@ -370,6 +370,16 @@ button, a {
   cursor: not-allowed;
 }
 
+.nuke-flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: #ffffff;
+  background: color(display-p3 1 1 1);
+  opacity: 0;
+}
+
 /* ── Wish / Greeting overlays & modal ── */
 
 .wish-prompt {
