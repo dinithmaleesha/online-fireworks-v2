@@ -203,6 +203,12 @@
       </div>
     </div>
 
+    <!-- Your Stats -->
+    <div class="about-section">
+      <h2>Your local stats</h2>
+      <div id="local-stats" class="local-stats local-stats--full"></div>
+    </div>
+
     <!-- Stats -->
     <div class="about-section">
       <h2>Honest stats</h2>
@@ -347,9 +353,10 @@
 
   </div>
   <script type="module">
-    import { initAnalytics, initShareButton } from './scripts/ui.js';
+    import { initAnalytics, initShareButton, initLocalStatsDisplay } from './scripts/ui.js';
     initAnalytics();
     initShareButton();
+    initLocalStatsDisplay('local-stats');
   </script>
 </body>
 </html>

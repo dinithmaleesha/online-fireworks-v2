@@ -9,6 +9,7 @@ import {
   initShareButton,
   initSoundToggle,
   trackEvent,
+  recordLocalStat,
   revealGreeting,
   resetGreetingState,
 } from './ui.js';
@@ -24,7 +25,10 @@ let ctx = viewport.ctx;
 const sky = new NightSky(viewport.width, viewport.height);
 
 const show = new FireworksShow(canvas, ctx, { width: viewport.width, height: viewport.height });
-show.onBurst = () => revealGreeting();
+show.onBurst = () => {
+  revealGreeting();
+  recordLocalStat('firework_launched', { type: 'show' });
+};
 
 const autoBtn = document.getElementById('auto-btn');
 
@@ -57,14 +61,14 @@ canvas.addEventListener('pointerdown', (e) => {
   const tx = e.clientX - rect.left;
   const ty = e.clientY - rect.top;
   show.launchTo(tx, ty, 'random');
-  trackEvent('firework_launched', { type: 'show', interactionMode: 'tap' });
+  trackEvent('show_interaction', { mode: 'tap' });
 });
 
 autoBtn.addEventListener('click', () => {
   const running = show.toggleAuto();
   autoBtn.textContent = running ? 'Stop Show' : 'Auto Show';
   if (running) {
-    trackEvent('firework_launched', { type: 'show', interactionMode: 'auto' });
+    trackEvent('show_interaction', { mode: 'auto' });
   }
 });
 
@@ -76,7 +80,7 @@ document.getElementById('salvo-btn').addEventListener('click', () => {
     const style = BURST_STYLES[1 + (i % (BURST_STYLES.length - 1))];
     show.launchTo(w * px, h * (0.18 + (i % 2) * 0.1), style);
   });
-  trackEvent('firework_launched', { type: 'show', interactionMode: 'salvo' });
+  trackEvent('show_interaction', { mode: 'salvo' });
 });
 
 document.getElementById('reset-btn').addEventListener('click', () => {

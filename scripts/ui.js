@@ -6,6 +6,67 @@ import { isMuted, setMuted, toggleMuted, unlockAudio } from '../audio/sounds.js'
 let currentWishMessage = '';
 let wishRevealed = false;
 const SOUND_WARN_KEY = 'fw_sound_warned';
+const STATS_KEY = 'fw_local_stats';
+
+const DEFAULT_STATS = () => ({
+  total: 0,
+  crackersPopped: 0,
+  byType: {
+    rocket: 0,
+    'rocket-v2': 0,
+    crackers: 0,
+    chakra: 0,
+    sparkler: 0,
+    fountain: 0,
+    'big-cracker': 0,
+    show: 0,
+  },
+});
+
+export function getLocalStats() {
+  const base = DEFAULT_STATS();
+  try {
+    const raw = localStorage.getItem(STATS_KEY);
+    if (!raw) return base;
+    const parsed = JSON.parse(raw);
+    return {
+      total: Number(parsed.total) || 0,
+      crackersPopped: Number(parsed.crackersPopped) || 0,
+      byType: { ...base.byType, ...(parsed.byType || {}) },
+    };
+  } catch {
+    return base;
+  }
+}
+
+function saveLocalStats(stats) {
+  try {
+    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+  } catch {
+    // ignore storage quota/privacy mode errors
+  }
+}
+
+export function resetLocalStats() {
+  const fresh = DEFAULT_STATS();
+  saveLocalStats(fresh);
+  window.dispatchEvent(new CustomEvent('fw-stats-updated'));
+  return fresh;
+}
+
+export function recordLocalStat(name, props = {}) {
+  const stats = getLocalStats();
+  if (name === 'firework_launched' && props.type) {
+    stats.total += 1;
+    stats.byType[props.type] = (stats.byType[props.type] || 0) + 1;
+    saveLocalStats(stats);
+    window.dispatchEvent(new CustomEvent('fw-stats-updated'));
+  } else if (name === 'cracker_chain_complete' && props.crackerCount) {
+    stats.crackersPopped += Number(props.crackerCount) || 0;
+    saveLocalStats(stats);
+    window.dispatchEvent(new CustomEvent('fw-stats-updated'));
+  }
+}
 
 try {
   const params = new URLSearchParams(window.location.search);
@@ -117,6 +178,8 @@ export function initSoundWarning() {
 }
 
 export function trackEvent(name, props = {}) {
+  recordLocalStat(name, props);
+
   try {
     const isDev =
       window.location.hostname === 'localhost' ||
@@ -132,6 +195,85 @@ export function trackEvent(name, props = {}) {
   } catch {
     // ignore analytics errors
   }
+}
+
+const STAT_ITEMS = [
+  { key: 'rocket', icon: '🚀', label: 'Rockets' },
+  { key: 'rocket-v2', icon: '🌙', label: 'Cloud' },
+  { key: 'crackers', icon: '🧨', label: 'Crackers' },
+  { key: 'chakra', icon: '🌀', label: 'Chakras' },
+  { key: 'sparkler', icon: '✨', label: 'Sparklers' },
+  { key: 'fountain', icon: '🌋', label: 'Fountains' },
+  { key: 'big-cracker', icon: '💥', label: 'Ali Patas' },
+  { key: 'show', icon: '🎆', label: 'Show' },
+];
+
+export function initLocalStatsDisplay(containerId = 'local-stats') {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  const render = () => {
+    const stats = getLocalStats();
+    container.innerHTML = '';
+
+    const header = document.createElement('div');
+    header.className = 'local-stats-head';
+
+    const title = document.createElement('div');
+    title.className = 'local-stats-title';
+    title.textContent = `🎇 Your Fireworks Lit: ${stats.total}`;
+    header.appendChild(title);
+
+    if (stats.total > 0) {
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'local-stats-reset';
+      resetBtn.textContent = 'Reset';
+      resetBtn.addEventListener('click', () => {
+        resetLocalStats();
+      });
+      header.appendChild(resetBtn);
+    }
+
+    container.appendChild(header);
+
+    if (stats.total === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'local-stats-empty';
+      empty.textContent = 'No fireworks lit on this device yet — pick one below and light it up!';
+      container.appendChild(empty);
+      return;
+    }
+
+    const grid = document.createElement('div');
+    grid.className = 'local-stats-grid';
+
+    for (let i = 0; i < STAT_ITEMS.length; i++) {
+      const item = STAT_ITEMS[i];
+      const count = stats.byType[item.key] || 0;
+      const chip = document.createElement('div');
+      chip.className = `local-stat-chip${count === 0 ? ' is-zero' : ''}`;
+
+      const val = document.createElement('span');
+      val.className = 'local-stat-val';
+      val.textContent = `${item.icon} ${count}`;
+
+      const lbl = document.createElement('span');
+      lbl.className = 'local-stat-lbl';
+      lbl.textContent = item.label;
+
+      chip.append(val, lbl);
+      grid.appendChild(chip);
+    }
+
+    container.appendChild(grid);
+  };
+
+  render();
+  window.addEventListener('fw-stats-updated', render);
+  window.addEventListener('storage', (e) => {
+    if (e.key === STATS_KEY) render();
+  });
 }
 
 let shoutTimers = [];
