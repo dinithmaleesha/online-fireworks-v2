@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>බඹර චක්කර (Chakra Wheel) - Sri Lankan Fireworks</title>
+  <meta property="og:title" content="බඹර චක්කර - Sri Lankan Fireworks" />
+  <meta property="og:description" content="Light the fuse and spin the traditional Chakra ground wheel!" />
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="fw-page">
+
+    <div class="topbar">
+      <a href="index.html" class="back-link">← Back</a>
+      <span class="page-title">බඹර චක්කර</span>
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="click">Click</button>
+        <button class="mode-tab" data-mode="torch">Torch</button>
+      </div>
+      <button class="icon-btn" id="sound-btn" aria-label="Toggle sound">🔊</button>
+      <button class="share-btn" id="share-btn">Share</button>
+    </div>
+    <p id="share-confirm" class="share-confirm"></p>
+
+    <div class="canvas-wrapper" id="canvas-wrapper">
+      <canvas id="main-canvas"></canvas>
+    </div>
+
+    <div class="bottom-bar">
+      <p class="mode-hint" id="mode-hint"></p>
+      <div class="controls">
+        <button class="btn" id="fire-btn">Light Fuse</button>
+        <button class="btn btn-secondary" id="add-chakra-btn">+ Add Chakra</button>
+        <button class="btn btn-secondary" id="color-btn">Color: Gold</button>
+        <button class="btn btn-secondary" id="reset-btn">Reset</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="scripts/chakra-page.js"></script>
+</body>
+</html>

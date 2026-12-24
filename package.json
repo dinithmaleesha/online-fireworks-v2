@@ -1,5 +1,6 @@
 {
   "name": "online-fireworks-v2",
+  "version": "2.1.0",
   "private": true,
   "scripts": {
     "dev": "vite --host",

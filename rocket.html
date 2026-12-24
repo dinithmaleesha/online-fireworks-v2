@@ -6,34 +6,27 @@
   <title>Rocket - Sri Lankan Fireworks</title>
   <meta property="og:title" content="Rocket Firework" />
   <meta property="og:description" content="Light the fuse and launch a rocket into the night sky!" />
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
-  <script>
-    // Only load Vercel insights in production
-    if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-      const script = document.createElement('script');
-      script.defer = true;
-      script.src = '/_vercel/insights/script.js';
-      document.head.appendChild(script);
-    }
-  </script>
 </head>
 <body>
   <div class="fw-page">
 
     <div class="topbar">
       <a href="index.html" class="back-link">← Back</a>
-      <span class="page-title">Rocket</span>
+      <span class="page-title">අහස්කූරු</span>
       <div class="mode-tabs">
         <button class="mode-tab active" data-mode="click">Click</button>
         <button class="mode-tab" data-mode="torch">Torch</button>
         <button class="mode-tab" data-mode="hold">Hold</button>
       </div>
+      <button class="icon-btn" id="sound-btn" aria-label="Toggle sound">🔊</button>
       <button class="share-btn" id="share-btn">Share</button>
     </div>
     <p id="share-confirm" class="share-confirm"></p>
 
-    <!-- Canvas is completely unobstructed -->
     <div class="canvas-wrapper" id="canvas-wrapper">
       <canvas id="main-canvas"></canvas>
     </div>
@@ -42,6 +35,7 @@
       <p class="mode-hint" id="mode-hint"></p>
       <div class="controls">
         <button class="btn" id="fire-btn">Light Fuse</button>
+        <button class="btn btn-secondary" id="style-btn">Style: Random</button>
         <button class="btn btn-secondary" id="reset-btn">Reset</button>
       </div>
     </div>

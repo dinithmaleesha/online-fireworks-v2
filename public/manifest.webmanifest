@@ -1,0 +1,17 @@
+{
+  "name": "ඔන්ලයින් අහස්කූරු — Sri Lankan Fireworks",
+  "short_name": "අහස්කූරු",
+  "description": "Interactive Sri Lankan fireworks: rockets, cloud rockets, crackers, chakras, sparklers, and fountains.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0a0e1a",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

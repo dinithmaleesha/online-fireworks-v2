@@ -4,17 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About - Sri Lankan Fireworks</title>
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
-  <script>
-    // Only load Vercel insights in production
-    if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-      const script = document.createElement('script');
-      script.defer = true;
-      script.src = '/_vercel/insights/script.js';
-      document.head.appendChild(script);
-    }
-  </script>
   <style>
     .about-page {
       min-height: 100vh;
@@ -169,6 +162,14 @@
       line-height: 1.7;
     }
 
+    .blurred-name {
+      display: inline-block;
+      filter: blur(6px);
+      -webkit-filter: blur(6px);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
     @media (max-width: 480px) {
       .stat-grid { grid-template-columns: 1fr 1fr; }
     }
@@ -177,7 +178,7 @@
 <body>
   <div class="about-page">
 
-    <a href="index.html" class="about-back">Back to fireworks</a>
+    <a href="index.html" class="about-back">← Back to fireworks</a>
 
     <div class="about-hero">
       <h1>About This Thing</h1>
@@ -185,6 +186,9 @@
         A completely unnecessary but extremely satisfying digital fireworks experience.<br>
         Built for Sri Lankans, by someone who kept setting off real ones at 2am and annoying the neighbours.
       </p>
+      <div style="margin-top: 12px;">
+        <span class="version-pill" data-app-version>v2.1.0</span>
+      </div>
     </div>
 
     <!-- Why -->
@@ -204,12 +208,12 @@
       <h2>Honest stats</h2>
       <div class="stat-grid">
         <div class="stat-item">
-          <div class="stat-value">1</div>
-          <div class="stat-label">MP3 file (used for everything)</div>
+          <div class="stat-value">8</div>
+          <div class="stat-label">Fireworks & show modes ready to light</div>
         </div>
         <div class="stat-item">
-          <div class="stat-value">350</div>
-          <div class="stat-label">Particles per explosion</div>
+          <div class="stat-value">100</div>
+          <div class="stat-label">Max crackers in one රතිඤ්ඤා roll</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">0</div>
@@ -221,7 +225,7 @@
         </div>
         <div class="stat-item">
           <div class="stat-value">3</div>
-          <div class="stat-label">Ways to light one rocket</div>
+          <div class="stat-label">Ways to light a rocket</div>
         </div>
         <div class="stat-item">
           <div class="stat-value">0</div>
@@ -238,12 +242,12 @@
         <div class="team-card">
           <div class="team-avatar">👨‍💻</div>
           <div class="team-info">
-            <div class="team-name">Dinith</div>
+            <div class="team-name"><span class="blurred-name" aria-label="Anonymous">██████</span></div>
             <div class="team-role">Chief Firework Officer / Sole Survivor</div>
             <div class="team-bio">
               Had the idea. Wrote some code. Deleted that code. Asked an AI to write it.
-              Spent 3 weeks making sure the rocket actually looked like a rocket.
-              Called it a day.
+              Spent 3 weeks making sure the rocket actually looked like a rocket, then came back
+              to ship the rest of the lineup.
             </div>
           </div>
         </div>
@@ -251,12 +255,12 @@
         <div class="team-card">
           <div class="team-avatar">🤖</div>
           <div class="team-info">
-            <div class="team-name">Claude Code</div>
+            <div class="team-name">Claude Code + Antigravity</div>
             <div class="team-role">Wrote Most Of It And Will Happily Admit It</div>
             <div class="team-bio">
-              Responsible for approximately 100% of the JavaScript, all the particle physics,
-              the fuse spark animation, and this very sentence.
-              Does not get paid. Does not need sleep. Slightly smug about it.
+              Responsible for the particle pool, the fuse spark animation, the cracker chain,
+              the spinning chakra physics, the nuke cracker, and this very sentence.
+              Do not get paid. Do not need sleep. Slightly smug about it.
             </div>
           </div>
         </div>
@@ -294,11 +298,11 @@
         </div>
 
         <div class="faq-item">
-          <div class="faq-q">Why is there only one firework?</div>
+          <div class="faq-q">Wait, the "Coming Soon" fireworks actually came?!</div>
           <div class="faq-a">
-            Three more are coming. The chakra, cracker chain, and cloud-depth rocket are
-            currently in the "it will be done soon" phase, which in software means anything
-            from next week to never.
+            Yes! රතිඤ්ඤා (15/50/100-cracker rolls), බඹර චක්කර (multi-chakra collisions),
+            Cloud Rocket, නිලා කූරු sparkler, මල් වෙඩි fountain, අලි පටස් thunder cracker,
+            and අවුරුදු Show are all live now. You can even attach custom 🎁 wishes to share links.
           </div>
         </div>
 
@@ -334,36 +338,18 @@
       <div class="warning-box">
         No actual fireworks were harmed in the making of this app.
         No neighbours were disturbed (digitally or otherwise).
-        The one MP3 file is from the original v1 project.
-        The rocket going sideways is intentional and represents
-        the unpredictable spirit of celebration.<br><br>
+        The rocket MP3 is from the original v1 project, while the cracker pops and chakra spin
+        are synthesized live in your browser via Web Audio.<br><br>
         <strong style="color: var(--text);">Do not attempt to hold your phone near an actual flame to light this.</strong>
         The Hold mode has a virtual torch. It is not real. Please.
       </div>
     </div>
 
   </div>
-  <script>
-    document.getElementById('share-btn').addEventListener('click', async () => {
-      const confirm = document.getElementById('share-confirm');
-      const shareData = {
-        title: 'ඔන්ලයින් අහස්කූරු',
-        text: 'පොඩි කාලේ අහස්කූරු පත්තු කළා මතකද? 🎇\n\nඒ සතුටම දැන් ඩිජිටල් විදිහට! අහස්කූරක් පත්තු කරලා යාළුවන්ටත් යවන්න ❤️👇',
-        url: location.origin + '/index.html',
-      };
-      try {
-        if (navigator.share) {
-          await navigator.share(shareData);
-          confirm.textContent = 'Shared! You are a hero.';
-        } else {
-          await navigator.clipboard.writeText(shareData.url);
-          confirm.textContent = 'Link copied. Now paste it everywhere.';
-        }
-      } catch {
-        confirm.textContent = 'Cancelled. We are disappointed but we understand.';
-      }
-      setTimeout(() => { confirm.textContent = ''; }, 4000);
-    });
+  <script type="module">
+    import { initAnalytics, initShareButton } from './scripts/ui.js';
+    initAnalytics();
+    initShareButton();
   </script>
 </body>
 </html>

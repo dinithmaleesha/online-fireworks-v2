@@ -4,21 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ඔන්ලයින් අහස්කූරු</title>
-  <meta name="description" content="Interactive Sri Lankan fireworks. Light a rocket, crack a chain, spin a chakra." />
+  <meta name="description" content="Interactive Sri Lankan fireworks. Light a rocket, crack a chain, spin a chakra, paint with sparklers." />
   <meta property="og:title" content="ඔන්ලයින් අහස්කූරු" />
   <meta property="og:description" content="ඩිජිටල් විදිහට අහස්කූරු යවමු..!" />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
-  <script>
-    // Only load Vercel insights in production
-    if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-      const script = document.createElement('script');
-      script.defer = true;
-      script.src = '/_vercel/insights/script.js';
-      document.head.appendChild(script);
-    }
-  </script>
 </head>
 <body>
   <main class="landing">
@@ -29,56 +22,123 @@
 
     <div class="card-grid">
 
-      <!-- Rocket (active) -->
       <div class="card">
-        <div class="card-preview">🚀</div>
+        <div class="card-preview">
+          <span class="card-badge card-badge--featured">🔥 Most Famous</span>
+          🚀
+        </div>
         <div class="card-body">
           <h2 class="card-name">අහස්කූරු</h2>
           <p class="card-desc">
-            Light the fuse, hold to charge, or drag the flame.
-            Watch it soar and explode in a burst of colour.
+            Light the fuse, drag the torch, or hold near the flame. Multi-launch and custom burst styles.
           </p>
           <a href="rocket.html" class="card-btn">Launch</a>
         </div>
       </div>
 
-      <!-- Coming soon cards -->
-      <!-- <div class="card card-disabled">
+      <div class="card">
         <div class="card-preview">🌙</div>
         <div class="card-body">
-          <h2 class="card-name">Rocket Cloud Depth</h2>
-          <p class="card-desc">The same rocket tearing through layered night clouds for a stunning depth effect.</p>
-          <span class="card-btn card-btn-disabled">Coming Soon</span>
-        </div>
-      </div> -->
-
-      <div class="card card-disabled">
-        <div class="card-preview">🧨</div>
-        <div class="card-body">
-          <h2 class="card-name">රතිඤ්ඤා</h2>
-          <p class="card-desc">15 crackers bundled together. Touch the thread and watch the rapid chain of pops.</p>
-          <span class="card-btn card-btn-disabled">Coming Soon</span>
+          <h2 class="card-name">Cloud Rocket</h2>
+          <p class="card-desc">
+            Soar behind and in front of layered moonlit night clouds with atmospheric depth.
+          </p>
+          <a href="rocket-v2.html" class="card-btn">Launch</a>
         </div>
       </div>
 
-      <div class="card card-disabled">
+      <div class="card">
+        <div class="card-preview">🧨</div>
+        <div class="card-body">
+          <h2 class="card-name">රතිඤ්ඤා</h2>
+          <p class="card-desc">
+            15, 50, or 100 crackers swaying on a cord. Flick to swing, light, and watch them drop & pop.
+          </p>
+          <a href="crackers.html" class="card-btn">Launch</a>
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-preview">🌀</div>
         <div class="card-body">
           <h2 class="card-name">බඹර චක්කර</h2>
-          <p class="card-desc">A traditional spinning ground wheel. Light the fuse and watch it blaze into a spiral of sparks.</p>
-          <span class="card-btn card-btn-disabled">Coming Soon</span>
+          <p class="card-desc">
+            Aggressive ground spinner with color flames, floor hops, and multi-chakra collisions.
+          </p>
+          <a href="chakra.html" class="card-btn">Launch</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-preview">
+          <span class="card-badge">New</span>
+          ✨
+        </div>
+        <div class="card-body">
+          <h2 class="card-name">නිලා කූරු</h2>
+          <p class="card-desc">
+            Crackling handheld sparkler with a long-exposure Paint mode to draw glowing shapes in the dark.
+          </p>
+          <a href="sparkler.html" class="card-btn">Light</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-preview">
+          <span class="card-badge">New</span>
+          🌋
+        </div>
+        <div class="card-body">
+          <h2 class="card-name">මල් වෙඩි</h2>
+          <p class="card-desc">
+            Traditional cone fountain erupting through golden, emerald, and silver spark plumes.
+          </p>
+          <a href="fountain.html" class="card-btn">Light</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-preview">
+          <span class="card-badge">New</span>
+          💥
+        </div>
+        <div class="card-body">
+          <h2 class="card-name">අලි පටස්</h2>
+          <p class="card-desc">
+            One massive ground cracker with a long tense fuse, shockwave ring, and heavy thunder boom.
+          </p>
+          <a href="big-cracker.html" class="card-btn">Light</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-preview">
+          <span class="card-badge">New</span>
+          🎆
+        </div>
+        <div class="card-body">
+          <h2 class="card-name">අවුරුදු Show</h2>
+          <p class="card-desc">
+            Tap anywhere in the sky to launch rockets, fire salvos, or trigger an automated finale show.
+          </p>
+          <a href="show.html" class="card-btn">Open Show</a>
         </div>
       </div>
 
     </div>
 
-    <footer style="margin-top: 16px; text-align: center;">
+    <footer class="landing-footer">
       <a href="about.html" class="about-link">
         About this thing ✨
       </a>
+      <span class="version-pill" data-app-version>v2.1.0</span>
     </footer>
 
   </main>
 
+  <script type="module">
+    import { initAnalytics } from './scripts/ui.js';
+    initAnalytics();
+  </script>
 </body>
 </html>
